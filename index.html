@@ -35,8 +35,8 @@
         #install-help { margin: 8px auto 0; color: var(--muted); font-size: 0.9rem; }
         .header { text-align: center; padding: 44px 20px 32px; border-bottom: 1px solid var(--border); background: var(--warm); }
         .container { max-width: 820px; margin: 0 auto; padding: 36px 16px 80px; }
-        .tabs { display: flex; gap: 8px; margin-bottom: 28px; }
-        .tab-btn { flex: 1; padding: 13px 16px; border: 2px solid var(--border); border-radius: 14px; background: white; color: var(--muted); font-family: "Georgia", serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .tabs { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+        .tab-btn { flex: 1; min-width: 140px; padding: 13px 16px; border: 2px solid var(--border); border-radius: 14px; background: white; color: var(--muted); font-family: "Georgia", serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
         .tab-btn.active { border-color: var(--terra); background: var(--terra); color: white; }
         
         .card { background: white; border-radius: 20px; padding: 28px 24px; border: 1px solid var(--border); box-shadow: 0 4px 24px rgba(61,43,31,0.08); margin-bottom: 28px; }
@@ -56,7 +56,64 @@
         .error-box { background: #fff0ee; border: 1.5px solid var(--terra); border-radius: 14px; padding: 20px 24px; color: var(--terra); display: none; margin-bottom: 20px; }
         
         .recipe-card { background: var(--warm); border-radius: 20px; border: 1px solid var(--border); margin-bottom: 16px; box-shadow: 0 4px 20px rgba(61,43,31,0.08); overflow: hidden; }
+        .recipe-card.custom-recipe { border-left: 5px solid var(--gold); background: #FCF8EE; }
         .recipe-header { padding: 22px 26px 18px; display: flex; align-items: flex-start; gap: 14px; cursor: pointer; }
+        .recipe-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+        .recipe-actions-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        .save-btn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: white; color: var(--brown); font-family: "Georgia", serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .save-btn:hover { border-color: var(--terra); color: var(--terra); }
+        .save-btn.saved { background: rgba(196,97,58,0.12); border-color: var(--terra); color: var(--terra); }
+        .edit-btn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid rgba(92,107,58,0.35); background: white; color: var(--olive); font-family: "Georgia", serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .edit-btn:hover { background: var(--olive); color: white; border-color: var(--olive); }
+        .empty-saved { text-align: center; padding: 36px 20px; color: var(--muted); font-style: italic; font-size: 0.95rem; }
+
+        /* Ricerca ibrida (Archivio locale + Gemini su richiesta) */
+        .results-section-title { font-size: 1.05rem; font-weight: 700; color: var(--brown); margin: 18px 0 12px; padding-bottom: 6px; border-bottom: 1.5px solid var(--border); }
+        .local-empty-note { background: var(--warm); border: 1px dashed var(--border); border-radius: 14px; padding: 16px 20px; color: var(--muted); font-style: italic; font-size: 0.9rem; margin-bottom: 16px; }
+        .gemini-cta-box { background: white; border: 1.5px solid rgba(196,97,58,0.3); border-radius: 16px; padding: 18px 20px; margin: 18px 0 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; box-shadow: 0 3px 14px rgba(61,43,31,0.06); }
+        .badge-match { background: rgba(92,107,58,0.18); color: var(--olive); border: 1px solid rgba(92,107,58,0.35); }
+
+        /* Barra ricettario base e strumenti archivio */
+        .saved-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+        .saved-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .btn-new-recipe { padding: 9px 15px; border-radius: 10px; border: 1.5px solid var(--terra); background: var(--terra); color: white; font-family: "Georgia", serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .btn-new-recipe:hover { filter: brightness(1.06); }
+        .btn-load-defaults { padding: 9px 15px; border-radius: 10px; border: 1.5px solid var(--olive); background: rgba(92,107,58,0.1); color: var(--olive); font-family: "Georgia", serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .btn-load-defaults:hover:not(:disabled) { background: var(--olive); color: white; }
+        .btn-load-defaults:disabled { opacity: 0.55; cursor: default; border-color: var(--border); background: var(--warm); color: var(--muted); }
+        .btn-backup { padding: 9px 13px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--warm); color: var(--brown); font-family: "Georgia", serif; font-size: 0.83rem; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .btn-backup:hover { border-color: var(--brown); background: white; }
+        .defaults-status { margin: 0 0 14px; font-size: 0.85rem; color: var(--olive); font-style: italic; }
+        .defaults-status[hidden] { display: none; }
+
+        /* Modulo aggiunta/modifica ricetta personale */
+        .recipe-form-card { background: #FFFDF8; border: 2px solid rgba(201,148,58,0.45); border-radius: 20px; padding: 24px; margin-bottom: 20px; box-shadow: 0 6px 24px rgba(61,43,31,0.1); }
+        .recipe-form-card[hidden] { display: none; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+        .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+        @media (max-width: 600px) { .form-grid, .form-grid-3 { grid-template-columns: 1fr; } }
+        .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+        .form-field label { font-size: 0.85rem; font-weight: 700; color: var(--brown); }
+        .form-field input, .form-field select, .form-field textarea { padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-family: "Georgia", serif; font-size: 0.9rem; color: var(--text); background: white; box-sizing: border-box; width: 100%; }
+        .form-field textarea { min-height: 96px; resize: vertical; line-height: 1.45; }
+        .form-hint { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+        .form-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 8px; }
+        .btn-cancel { padding: 11px 18px; border-radius: 10px; border: 1.5px solid var(--border); background: white; color: var(--muted); font-family: "Georgia", serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+
+        /* Categorie archivio ricette salvate */
+        .cat-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .cat-chip { padding: 6px 13px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--warm); color: var(--muted); font-family: "Georgia", serif; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .cat-chip:hover { border-color: var(--terra); color: var(--terra); }
+        .cat-chip.active { background: var(--brown); border-color: var(--brown); color: white; }
+        .cat-chip.custom-chip { border-color: rgba(201,148,58,0.55); color: #8A5E14; background: rgba(201,148,58,0.12); }
+        .cat-chip.custom-chip.active { background: var(--gold); border-color: var(--gold); color: white; }
+        .cat-chip.empty-cat { opacity: 0.55; }
+        .cat-group-title { font-size: 1.05rem; font-weight: 700; color: var(--brown); margin: 22px 0 12px; padding-bottom: 6px; border-bottom: 1.5px solid var(--border); display: flex; align-items: center; gap: 8px; }
+        .cat-group-title:first-child { margin-top: 4px; }
+        .cat-select { padding: 4px 10px; border-radius: 999px; border: 1.5px solid rgba(61,43,31,0.25); background: white; color: var(--brown); font-family: "Georgia", serif; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .badge-cat { background: rgba(61,43,31,0.09); color: var(--brown); }
+        .badge-custom { background: rgba(201,148,58,0.22); color: #7C510B; border: 1px solid rgba(201,148,58,0.5); }
+
         .recipe-body { padding: 0 26px 26px; display: none; }
         .recipe-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
         @media (max-width: 600px) { .recipe-grid { grid-template-columns: 1fr; } }
@@ -98,19 +155,20 @@
         <div class="tabs">
             <button class="tab-btn active" id="tab-name-btn" onclick="switchTab('name')">🔍 Cerca per nome</button>
             <button class="tab-btn" id="tab-ing-btn" onclick="switchTab('ing')">🥕 Per ingredienti</button>
+            <button class="tab-btn" id="tab-saved-btn" onclick="switchTab('saved')">❤️ Salvate (0)</button>
         </div>
 
         <!-- Sezione Nome -->
         <div class="card" id="section-name">
             <div style="font-size: 1.3rem; color: var(--brown); margin-bottom: 6px; font-weight: 700;">Cerca una ricetta</div>
-            <div style="color: var(--muted); font-style: italic; margin-bottom: 20px; font-size: 0.9rem;">Scrivi il nome del piatto e premi Cerca</div>
+            <div style="color: var(--muted); font-style: italic; margin-bottom: 20px; font-size: 0.9rem;">Cerca prima nel tuo archivio locale e, se vuoi, chiedi nuove proposte a Gemini</div>
             <div class="input-group">
                 <label class="sr-only" for="dish-input">Nome della ricetta</label>
                 <input type="text" id="dish-input" placeholder="es. Carbonara, Tiramisù..." class="main-input" autocomplete="off">
                 <button class="btn btn-terra" id="search-name-btn" onclick="handleSearch('name')">Cerca ✨</button>
             </div>
             <div style="display:flex; align-items:center; gap:10px; margin-top:14px; justify-content:flex-end;">
-                <label for="recipe-count-select" style="font-size:0.85rem; color:var(--muted);">Numero di ricette:</label>
+                <label for="recipe-count-select" style="font-size:0.85rem; color:var(--muted);">Numero di ricette Gemini:</label>
                 <select id="recipe-count-select" onchange="syncSelectors(this.value)" style="padding:5px 10px; border-radius:8px; border:1.5px solid var(--brown); background:var(--cream); color:var(--brown); font-size:0.9rem; cursor:pointer;">
                     <option value="3" selected>3</option>
                     <option value="5">5</option>
@@ -123,7 +181,7 @@
         <!-- Sezione Ingredienti -->
         <div class="card" id="section-ing" style="display: none;">
             <div style="font-size: 1.3rem; color: var(--brown); margin-bottom: 6px; font-weight: 700;">Cosa hai nel frigo?</div>
-            <div style="color: var(--muted); font-style: italic; margin-bottom: 20px; font-size: 0.9rem;">Aggiungi gli ingredienti uno alla volta</div>
+            <div style="color: var(--muted); font-style: italic; margin-bottom: 20px; font-size: 0.9rem;">Aggiungi gli ingredienti uno alla volta: cerco prima nel tuo archivio</div>
             <div class="input-group">
                 <label class="sr-only" for="ing-input">Ingrediente</label>
                 <input type="text" id="ing-input" placeholder="es. uova, pancetta..." class="main-input" autocomplete="off">
@@ -133,7 +191,7 @@
                 <span style="color: var(--muted); font-style: italic; font-size: 14px; align-self: center;">Nessun ingrediente ancora…</span>
             </div>
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; justify-content:flex-end;">
-                <label for="recipe-count-select-ing" style="font-size:0.85rem; color:var(--muted);">Numero di ricette:</label>
+                <label for="recipe-count-select-ing" style="font-size:0.85rem; color:var(--muted);">Numero di ricette Gemini:</label>
                 <select id="recipe-count-select-ing" onchange="syncSelectors(this.value)" style="padding:5px 10px; border-radius:8px; border:1.5px solid var(--brown); background:var(--cream); color:var(--brown); font-size:0.9rem; cursor:pointer;">
                     <option value="3" selected>3</option>
                     <option value="5">5</option>
@@ -144,21 +202,99 @@
             <button class="btn btn-terra" style="width: 100%;" id="search-ing-btn" onclick="handleSearch('ing')" disabled>🍳 Trovami delle ricette!</button>
         </div>
 
-        <!-- Loading -->
-        <div class="loading" id="loading-view">
-            <div id="loading-emoji" style="font-size: 52px; transition: transform 0.5s;">👨‍🍳</div>
-            <div style="color: var(--muted); font-style: italic; margin-top: 14px;" id="loading-text">Il tuo chef sta elaborando…</div>
-        </div>
+        <!-- Sezione Ricette Salvate -->
+        <div id="section-saved" style="display: none;">
+            <div class="card" style="margin-bottom: 20px;">
+                <div class="saved-header-row">
+                    <div>
+                        <div style="font-size: 1.3rem; color: var(--brown); margin-bottom: 6px; font-weight: 700;">Archivio ricette salvate</div>
+                        <div style="color: var(--muted); font-style: italic; font-size: 0.9rem;">Cataloga per portata, aggiungi le tue ricette e consulta tutto anche offline</div>
+                    </div>
+                </div>
+                <div class="saved-toolbar">
+                    <button type="button" class="btn-new-recipe" onclick="openRecipeForm()">➕ Nuova ricetta</button>
+                    <button type="button" class="btn-load-defaults" id="load-defaults-btn" onclick="loadDefaultRecipes()">📖 Carica ricettario base</button>
+                    <button type="button" class="btn-backup" onclick="exportSavedRecipes()">⬇️ Esporta JSON</button>
+                    <button type="button" class="btn-backup" onclick="triggerImportRecipes()">⬆️ Importa JSON</button>
+                    <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;" onchange="importSavedRecipes(event)">
+                </div>
+                <p id="defaults-status" class="defaults-status" role="status" hidden></p>
+                <label class="sr-only" for="saved-filter-input">Filtra ricette salvate</label>
+                <input type="text" id="saved-filter-input" placeholder="Filtra per nome, ingrediente o categoria..." class="main-input" style="width: 100%;" oninput="renderSavedRecipes()" autocomplete="off">
+                <div class="cat-filters" id="saved-category-filters" role="group" aria-label="Filtra per categoria"></div>
+            </div>
 
-        <!-- Error -->
-        <div class="error-box" id="error-view">
-            <div style="font-weight: 700; margin-bottom: 6px;">⚠️ Errore</div>
-            <div id="error-text" style="font-size: 13px; font-family: monospace; word-break: break-all;"></div>
+            <!-- Modulo Nuova / Modifica Ricetta -->
+            <form id="recipe-form-card" class="recipe-form-card" onsubmit="saveCustomRecipeForm(event)" hidden>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:10px;">
+                    <div id="recipe-form-title" style="font-size:1.2rem; font-weight:700; color:var(--brown);">✍️ Nuova ricetta personale</div>
+                    <button type="button" class="btn-cancel" style="padding:6px 12px; font-size:0.8rem;" onclick="closeRecipeForm()">✕ Chiudi</button>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-field" style="margin-bottom:0;">
+                        <label for="custom-name">Nome del piatto *</label>
+                        <input type="text" id="custom-name" placeholder="es. Lasagne della domenica" required>
+                    </div>
+                    <div class="form-field" style="margin-bottom:0;">
+                        <label for="custom-category">Categoria</label>
+                        <select id="custom-category" onchange="syncDefaultEmojiForCategory()"></select>
+                    </div>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="form-field" style="margin-bottom:0;">
+                        <label for="custom-time">Tempo</label>
+                        <input type="text" id="custom-time" placeholder="es. 35 min">
+                    </div>
+                    <div class="form-field" style="margin-bottom:0;">
+                        <label for="custom-servings">Porzioni</label>
+                        <input type="text" id="custom-servings" placeholder="es. 4 persone">
+                    </div>
+                    <div class="form-field" style="margin-bottom:0;">
+                        <label for="custom-difficulty">Difficoltà</label>
+                        <select id="custom-difficulty">
+                            <option value="Facile">Facile</option>
+                            <option value="Media">Media</option>
+                            <option value="Difficile">Difficile</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="custom-emoji">Emoji (facoltativa)</label>
+                    <input type="text" id="custom-emoji" placeholder="es. 🍝" maxlength="6" style="max-width:120px;">
+                </div>
+
+                <div class="form-field">
+                    <label for="custom-ingredients">Ingredienti *</label>
+                    <textarea id="custom-ingredients" placeholder="Scrivi un ingrediente per riga, es.:&#10;320 g pasta&#10;200 g pomodorini&#10;Basilico fresco q.b." required></textarea>
+                    <span class="form-hint">Un ingrediente per ogni riga.</span>
+                </div>
+
+                <div class="form-field">
+                    <label for="custom-steps">Preparazione *</label>
+                    <textarea id="custom-steps" placeholder="Scrivi un passaggio per riga, es.:&#10;Porta a bollore l'acqua salata.&#10;Salta i pomodorini in padella con olio e aglio." required></textarea>
+                    <span class="form-hint">Ogni riga verrà numerata automaticamente come passaggio.</span>
+                </div>
+
+                <div class="form-field">
+                    <label for="custom-tip">Consiglio dello chef (facoltativo)</label>
+                    <input type="text" id="custom-tip" placeholder="es. Aggiungi una scorza di limone prima di servire">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeRecipeForm()">Annulla</button>
+                    <button type="submit" class="btn btn-terra" id="recipe-form-submit">💾 Salva ricetta</button>
+                </div>
+            </form>
+
+            <div id="saved-recipes-list"></div>
         </div>
 
         <!-- Risultati -->
         <div id="results-view" style="display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap;">
                 <div style="font-size: 1.25rem; color: var(--brown);">
                     Ricette per <em style="color: var(--terra);" id="results-label"></em>
                 </div>
@@ -166,7 +302,38 @@
                     ← Nuova ricerca
                 </button>
             </div>
-            <div id="recipes-list"></div>
+
+            <!-- Blocco risultati archivio locale -->
+            <div id="local-results-block">
+                <div class="results-section-title" id="local-results-title">📚 Trovate nel tuo archivio (0)</div>
+                <div id="local-recipes-list"></div>
+            </div>
+
+            <!-- Richiesta opzionale a Gemini -->
+            <div class="gemini-cta-box" id="gemini-cta-box">
+                <div style="font-size: 0.9rem; color: var(--muted);">
+                    Vuoi altre idee oltre al tuo archivio?
+                </div>
+                <button type="button" class="btn btn-terra" id="ask-gemini-btn" onclick="searchWithGemini()">✨ Cerca anche con Gemini (Genera 3 ricette)</button>
+            </div>
+
+            <!-- Loading Gemini -->
+            <div class="loading" id="loading-view">
+                <div id="loading-emoji" style="font-size: 52px; transition: transform 0.5s;">👨‍🍳</div>
+                <div style="color: var(--muted); font-style: italic; margin-top: 14px;" id="loading-text">Il tuo chef sta elaborando…</div>
+            </div>
+
+            <!-- Error Gemini -->
+            <div class="error-box" id="error-view">
+                <div style="font-weight: 700; margin-bottom: 6px;">⚠️ Errore</div>
+                <div id="error-text" style="font-size: 13px; font-family: monospace; word-break: break-all;"></div>
+            </div>
+
+            <!-- Blocco risultati Gemini -->
+            <div id="gemini-results-block" style="display: none;">
+                <div class="results-section-title" id="gemini-results-title">✨ Proposte da Gemini (0)</div>
+                <div id="recipes-list"></div>
+            </div>
         </div>
     </div>
 
@@ -178,11 +345,366 @@
         // Formattazione stringa sicura
         const SYSTEM_PROMPT = 'Sei Il Mio Chef. Rispondi SOLO con JSON valido, nessun testo extra, nessun markdown.\n' +
             'Formato esatto:\n' +
-            '{"recipes":[{"name":"Nome","emoji":"🍝","time":"30 min","servings":"4 persone","difficulty":"Facile","ingredients":["200g pasta"],"steps":["Cuoci la pasta"],"tip":"Consiglio"}]}\n' +
-            'Genera il numero di ricette indicato nel messaggio. Difficulty: Facile, Media, o Difficile.';
+            '{"recipes":[{"name":"Nome","emoji":"🍝","category":"Primi","time":"30 min","servings":"4 persone","difficulty":"Facile","ingredients":["200g pasta"],"steps":["Cuoci la pasta"],"tip":"Consiglio"}]}\n' +
+            'Genera il numero di ricette indicato nel messaggio. Difficulty: Facile, Media, o Difficile. Category: Aperitivi, Antipasti, Primi, Secondi, Contorni, Piatti unici, Dolci, o Altro.';
+
+        const SAVED_RECIPES_KEY = "chef_saved_recipes";
+        const DELETED_DEFAULTS_KEY = "chef_deleted_default_recipes";
+        const RECIPE_CATEGORIES = [
+            { id: "Aperitivi", label: "Aperitivi", icon: "🍸" },
+            { id: "Antipasti", label: "Antipasti", icon: "🥗" },
+            { id: "Primi", label: "Primi", icon: "🍝" },
+            { id: "Secondi", label: "Secondi", icon: "🍖" },
+            { id: "Contorni", label: "Contorni", icon: "🥦" },
+            { id: "Piatti unici", label: "Piatti unici", icon: "🍲" },
+            { id: "Dolci", label: "Dolci", icon: "🍰" },
+            { id: "Altro", label: "Altro", icon: "🍽️" }
+        ];
+
+        const DEFAULT_RECIPES = [
+            {
+                _savedId: "default_aperitivi_1",
+                name: "Spritz Veneziano con Olive Marinate",
+                emoji: "🍸",
+                category: "Aperitivi",
+                time: "10 min",
+                servings: "2 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "180 ml prosecco freddo",
+                    "120 ml aperitivo bitter all'arancia",
+                    "60 ml seltz o acqua frizzante",
+                    "Ghiaccio q.b. e 2 fettine d'arancia",
+                    "150 g olive verdi snocciolate",
+                    "1 cucchiaio olio extravergine, scorza di limone e origano"
+                ],
+                steps: [
+                    "Condisci le olive in una ciotola con olio extravergine, origano e scorza di limone grattugiata, poi lascia insaporire 5 minuti.",
+                    "Riempi due calici ampi con abbondante ghiaccio.",
+                    "Versa prima il prosecco, poi il bitter e infine uno spruzzo di acqua frizzante.",
+                    "Mescola delicatamente dal basso verso l'alto e guarnisci con la fettina d'arancia."
+                ],
+                tip: "Versare il prosecco prima del bitter evita che lo sciroppo resti sul fondo del bicchiere."
+            },
+            {
+                _savedId: "default_aperitivi_2",
+                name: "Focaccine Veloci in Padella al Rosmarino",
+                emoji: "🫓",
+                category: "Aperitivi",
+                time: "25 min",
+                servings: "4 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "250 g farina 0",
+                    "130 ml acqua tiepida",
+                    "30 ml olio extravergine d'oliva",
+                    "1 cucchiaino lievito istantaneo per torte salate",
+                    "1 cucchiaino raso di sale fino",
+                    "Rosmarino fresco e sale grosso q.b."
+                ],
+                steps: [
+                    "Mescola in una ciotola farina, lievito istantaneo e sale fino.",
+                    "Aggiungi acqua e olio, quindi impasta energicamente per 5 minuti fino a ottenere un panetto liscio.",
+                    "Dividi l'impasto in 6 palline e stendile in dischi spessi circa mezzo centimetro.",
+                    "Cuoci in padella antiaderente leggermente unta per 3-4 minuti per lato a fuoco dolce, completando con olio, rosmarino e sale grosso."
+                ],
+                tip: "Servile calde tagliate a spicchi insieme a salumi o formaggi cremosi."
+            },
+            {
+                _savedId: "default_antipasti_1",
+                name: "Bruschette al Pomodoro e Basilico",
+                emoji: "🍅",
+                category: "Antipasti",
+                time: "15 min",
+                servings: "4 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "8 fette di pane casereccio",
+                    "350 g pomodori maturi (datterini o ramati)",
+                    "1 spicchio d'aglio",
+                    "10 foglie di basilico fresco",
+                    "3 cucchiai olio extravergine d'oliva",
+                    "Sale e pepe nero q.b."
+                ],
+                steps: [
+                    "Lava i pomodori, tagliali a cubetti piccoli ed elimina l'acqua in eccesso.",
+                    "Condisci i pomodori in una ciotola con olio, sale, pepe e basilico spezzettato a mano.",
+                    "Tosta le fette di pane su una griglia ben calda o in forno finché risultano dorate e croccanti.",
+                    "Strofina leggermente lo spicchio d'aglio sul pane caldo, distribuisci i pomodori e servi subito."
+                ],
+                tip: "Condisci il pane solo un attimo prima di portare in tavola per mantenerlo croccante."
+            },
+            {
+                _savedId: "default_antipasti_2",
+                name: "Carpaccio di Zucchine con Parmigiano e Limone",
+                emoji: "🥒",
+                category: "Antipasti",
+                time: "15 min",
+                servings: "4 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "3 zucchine chiare piccole e sode",
+                    "60 g Parmigiano Reggiano a scaglie",
+                    "Succo di mezzo limone",
+                    "4 cucchiai olio extravergine d'oliva",
+                    "Foglioline di menta fresca, sale e pepe q.b.",
+                    "20 g pinoli tostati (facoltativi)"
+                ],
+                steps: [
+                    "Lava le zucchine, spuntale e affettale sottilissime nel senso della lunghezza con una mandolina o un pelapatate.",
+                    "Disponi le fettine a raggiera su un piatto da portata.",
+                    "Emulsiona olio, succo di limone, sale e pepe in una ciotolina e irrora le zucchine.",
+                    "Lascia riposare 10 minuti, poi completa con scaglie di Parmigiano, menta fresca e pinoli tostati."
+                ],
+                tip: "Scegli zucchine piccole e sode: hanno pochissimi semi e risultano più dolci a crudo."
+            },
+            {
+                _savedId: "default_primi_1",
+                name: "Spaghetti alla Carbonara",
+                emoji: "🍝",
+                category: "Primi",
+                time: "25 min",
+                servings: "4 persone",
+                difficulty: "Media",
+                ingredients: [
+                    "360 g spaghetti",
+                    "180 g guanciale",
+                    "4 tuorli d'uovo + 1 uovo intero",
+                    "100 g Pecorino Romano DOP grattugiato",
+                    "Pepe nero macinato fresco q.b.",
+                    "Sale grosso per l'acqua della pasta"
+                ],
+                steps: [
+                    "Taglia il guanciale a listarelle e rosolalo in padella a fuoco medio-basso senza olio finché diventa croccante; tieni da parte il grasso sciolto.",
+                    "Sbatti in una ciotola i tuorli, l'uovo intero, il pecorino e abbondante pepe nero fino a ottenere una crema densa.",
+                    "Cuoci gli spaghetti al dente in acqua moderatamente salata, conservando un mestolo di acqua di cottura.",
+                    "Scola la pasta nella padella del guanciale a fuoco spento, aggiungi la crema d'uovo e poca acqua di cottura mescolando energicamente fino a ottenere una salsa cremosa."
+                ],
+                tip: "Manteca sempre lontano dal fuoco vivo per evitare che l'uovo si rapprenda."
+            },
+            {
+                _savedId: "default_primi_2",
+                name: "Risotto ai Funghi Porcini",
+                emoji: "🍄",
+                category: "Primi",
+                time: "40 min",
+                servings: "4 persone",
+                difficulty: "Media",
+                ingredients: [
+                    "320 g riso Carnaroli",
+                    "300 g funghi porcini freschi (o 40 g secchi ammollati)",
+                    "1 litro brodo vegetale caldo",
+                    "1 scalogno tritato fine",
+                    "1/2 bicchiere vino bianco secco",
+                    "40 g burro freddo, 50 g Parmigiano Reggiano, prezzemolo e olio EVO"
+                ],
+                steps: [
+                    "Pulisci i funghi con un panno umido, tagliali a fettine e saltali in padella con un filo d'olio per 6-7 minuti; tieni da parte.",
+                    "In una casseruola appassisci lo scalogno con olio, poi tosta il riso per 2 minuti e sfuma con il vino bianco.",
+                    "Aggiungi il brodo caldo un mestolo alla volta mescolando spesso; a metà cottura unisci i funghi.",
+                    "A cottura ultimata spegni il fuoco, manteca con burro freddo e Parmigiano, copri 2 minuti e servi con prezzemolo tritato."
+                ],
+                tip: "Se usi funghi secchi, filtra l'acqua di ammollo e aggiungila al brodo per un profumo intenso."
+            },
+            {
+                _savedId: "default_secondi_1",
+                name: "Polpette al Sugo della Nonna",
+                emoji: "🧆",
+                category: "Secondi",
+                time: "45 min",
+                servings: "4 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "450 g macinato misto (manzo e maiale)",
+                    "80 g mollica di pane raffermo ammollata nel latte",
+                    "1 uovo medio",
+                    "50 g Parmigiano Reggiano grattugiato",
+                    "500 ml passata di pomodoro",
+                    "1 spicchio d'aglio, basilico, olio EVO, sale e pepe"
+                ],
+                steps: [
+                    "Strizza bene la mollica ammollata e impastala con carne, uovo, Parmigiano, sale, pepe e prezzemolo.",
+                    "Forma polpette grandi come una noce con le mani leggermente inumidite.",
+                    "Prepara un sugo veloce soffriggendo l'aglio in olio, versando la passata di pomodoro e aggiustando di sale.",
+                    "Immergi le polpette nel sugo sobbollente, copri e cuoci a fuoco dolce per 25-30 minuti aggiungendo il basilico negli ultimi minuti."
+                ],
+                tip: "Cuocerle direttamente nel sugo le mantiene morbidissime senza bisogno di friggerle."
+            },
+            {
+                _savedId: "default_secondi_2",
+                name: "Scaloppine al Limone",
+                emoji: "🍋",
+                category: "Secondi",
+                time: "20 min",
+                servings: "4 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "500 g fettine sottili di lonza di maiale o petto di pollo",
+                    "Farina 00 q.b.",
+                    "Succo filtrato di 1 limone grande",
+                    "30 g burro + 2 cucchiai olio extravergine",
+                    "100 ml acqua calda o brodo leggero",
+                    "Prezzemolo tritato, sale e pepe q.b."
+                ],
+                steps: [
+                    "Infarina leggermente le fettine di carne su entrambi i lati scrollando l'eccesso.",
+                    "Scalda olio e metà burro in una padella ampia e rosola le fettine 2 minuti per lato, poi tienile in caldo su un piatto.",
+                    "Nella stessa padella versa il succo di limone e l'acqua calda, raschiando il fondo per formare una cremina.",
+                    "Rimetti la carne in padella con il burro rimasto, sala, pepa e fai rapprendere il fondo per 2 minuti prima di servire con prezzemolo."
+                ],
+                tip: "Non prolungare la cottura della carne in padella: pochi minuti bastano per mantenerla tenera."
+            },
+            {
+                _savedId: "default_contorni_1",
+                name: "Patate Arrosto Croccanti al Rosmarino",
+                emoji: "🥔",
+                category: "Contorni",
+                time: "50 min",
+                servings: "4 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "800 g patate a pasta gialla",
+                    "4 cucchiai olio extravergine d'oliva",
+                    "2 rametti di rosmarino fresco",
+                    "2 spicchi d'aglio in camicia",
+                    "Sale fino e pepe nero q.b."
+                ],
+                steps: [
+                    "Sbuccia le patate, tagliale a spicchi regolari e sciacquale in acqua fredda per eliminare l'amido in eccesso, poi asciugale bene.",
+                    "Condiscile in una ciotola con olio, aglio in camicia, aghi di rosmarino e pepe.",
+                    "Disponile in un solo strato su una teglia ampia rivestita di carta forno.",
+                    "Cuoci in forno statico preriscaldato a 200 °C per circa 40 minuti girandole a metà cottura; sala solo negli ultimi 5 minuti."
+                ],
+                tip: "Salare le patate verso fine cottura evita che rilascino acqua e le rende molto più croccanti."
+            },
+            {
+                _savedId: "default_contorni_2",
+                name: "Zucchine Trifolate in Padella",
+                emoji: "🥦",
+                category: "Contorni",
+                time: "20 min",
+                servings: "4 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "600 g zucchine fresche",
+                    "1 spicchio d'aglio",
+                    "3 cucchiai olio extravergine d'oliva",
+                    "Prezzemolo fresco tritato",
+                    "Sale e pepe nero q.b."
+                ],
+                steps: [
+                    "Lava e spunta le zucchine, poi tagliale a rondelle di circa mezzo centimetro.",
+                    "Scalda l'olio in una padella ampia con lo spicchio d'aglio schiacciato.",
+                    "Aggiungi le zucchine e saltale a fuoco vivace per 10-12 minuti senza coperchio finché risultano dorate ma ancora sode.",
+                    "Elimina l'aglio, regola di sale e pepe e completa con prezzemolo fresco a fuoco spento."
+                ],
+                tip: "Usa una padella larga così le zucchine si dorano invece di stufarsi."
+            },
+            {
+                _savedId: "default_piattiunici_1",
+                name: "Parmigiana di Melanzane",
+                emoji: "🍆",
+                category: "Piatti unici",
+                time: "75 min",
+                servings: "6 persone",
+                difficulty: "Media",
+                ingredients: [
+                    "1 kg melanzane scure",
+                    "700 ml passata di pomodoro",
+                    "300 g mozzarella ben sgocciolata",
+                    "120 g Parmigiano Reggiano grattugiato",
+                    "1/2 cipolla, basilico fresco, olio EVO e sale",
+                    "Olio per grigliare o friggere le melanzane"
+                ],
+                steps: [
+                    "Affetta le melanzane a fette di circa 5 mm e grigliale (oppure friggile) fino a dorarle, poi adagiale su carta assorbente.",
+                    "Prepara un sugo semplice facendo appassire la cipolla in olio, aggiungendo la passata, il sale e il basilico per 20 minuti.",
+                    "In una pirofila alterna uno strato di sugo, melanzane, mozzarella a cubetti, Parmigiano e basilico fino a esaurire gli ingredienti.",
+                    "Cuoci in forno statico a 190 °C per 30-35 minuti e lascia riposare 15 minuti prima di tagliare."
+                ],
+                tip: "Lascia scolare la mozzarella in frigo per almeno 2 ore così la parmigiana resterà compatta."
+            },
+            {
+                _savedId: "default_piattiunici_2",
+                name: "Insalata di Farro Mediterranea",
+                emoji: "🍲",
+                category: "Piatti unici",
+                time: "30 min",
+                servings: "4 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "280 g farro perlato",
+                    "200 g pomodorini ciliegino",
+                    "150 g feta o mozzarella a cubetti",
+                    "80 g olive taggiasche",
+                    "1 cetriolo o 1 zucchina grigliata",
+                    "Olio EVO, basilico, origano e sale q.b."
+                ],
+                steps: [
+                    "Sciacqua il farro sotto acqua corrente e cuocilo in acqua bollente salata per il tempo indicato (circa 20 minuti).",
+                    "Scolalo, lascialo intiepidire steso su un vassoio con un filo d'olio per non farlo incollare.",
+                    "Taglia i pomodorini in quarti, il cetriolo a cubetti e il formaggio a dadini.",
+                    "Unisci tutto in una ciotola con olive, basilico, origano e olio extravergine, mescola e servi a temperatura ambiente o fresca."
+                ],
+                tip: "Preparata con un paio d'ore di anticipo diventa ancora più saporita."
+            },
+            {
+                _savedId: "default_dolci_1",
+                name: "Tiramisù Classico",
+                emoji: "🍰",
+                category: "Dolci",
+                time: "30 min",
+                servings: "6 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "300 g savoiardi",
+                    "500 g mascarpone",
+                    "4 uova freschissime",
+                    "100 g zucchero semolato",
+                    "300 ml caffè espresso zuccherato a piacere e raffreddato",
+                    "Cacao amaro in polvere q.b."
+                ],
+                steps: [
+                    "Separa i tuorli dagli albumi; monta i tuorli con lo zucchero finché diventano chiari e spumosi, poi incorpora delicatamente il mascarpone.",
+                    "Monta gli albumi a neve ferma e incorporali alla crema con movimenti dal basso verso l'alto.",
+                    "Inzuppa rapidamente i savoiardi nel caffè freddo e forma il primo strato in una pirofila.",
+                    "Alterna crema al mascarpone e savoiardi per due strati, riponi in frigo almeno 3 ore e spolvera con cacao amaro prima di servire."
+                ],
+                tip: "Spolvera il cacao solo al momento di servire per evitare che si inumidisca in frigorifero."
+            },
+            {
+                _savedId: "default_dolci_2",
+                name: "Torta di Mele Soffice",
+                emoji: "🥧",
+                category: "Dolci",
+                time: "60 min",
+                servings: "8 persone",
+                difficulty: "Facile",
+                ingredients: [
+                    "3 mele renette o golden",
+                    "250 g farina 00",
+                    "150 g zucchero semolato",
+                    "3 uova medie",
+                    "100 ml latte + 80 ml olio di semi (o 90 g burro fuso)",
+                    "1 bustina lievito per dolci, scorza di 1 limone, un pizzico di sale"
+                ],
+                steps: [
+                    "Sbuccia le mele: tagliane due a cubetti e la terza a fettine sottili per la superficie, bagnandole con poco succo di limone.",
+                    "Monta le uova con lo zucchero e la scorza di limone fino a ottenere un composto chiaro, poi aggiungi latte e olio.",
+                    "Incorpora la farina setacciata con il lievito e il sale, quindi mescola delicatamente i cubetti di mela.",
+                    "Versa in uno stampo da 22-24 cm imburrato, disponi sopra le fettine di mela a raggiera e cuoci in forno statico a 180 °C per 40-45 minuti."
+                ],
+                tip: "Fai sempre la prova stecchino al centro prima di sfornare: deve uscire asciutto."
+            }
+        ];
 
         let currentTab = 'name';
         let recipeCount = 3;
+        let savedRecipes = [];
+        let deletedDefaultIds = [];
+        let selectedSavedCategory = "Tutte";
+        let editingRecipeId = null;
+        let lastSearch = null;
 
         function syncSelectors(val) {
             recipeCount = parseInt(val);
@@ -190,6 +712,7 @@
             const s2 = document.getElementById('recipe-count-select-ing');
             if (s1) s1.value = val;
             if (s2) s2.value = val;
+            updateGeminiCtaLabel();
         }
         let ingredientsList = [];
         
@@ -202,6 +725,11 @@
             try {
                 config.model = "gemini";
                 config.geminiKey = localStorage.getItem("chef_gemini_api_key") || "";
+                populateCustomCategorySelect();
+                loadDeletedDefaults();
+                loadSavedRecipes();
+                updateSavedTabCount();
+                updateLoadDefaultsButton();
                 
                 const selectEl = document.getElementById("model-select");
                 if (selectEl) selectEl.value = config.model;
@@ -219,6 +747,477 @@
                 alert("Errore caricamento impostazioni: " + e.message);
             }
         });
+
+        function normalizeSearchText(str) {
+            return (str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+        }
+
+        function updateGeminiCtaLabel(hasGeminiResults = false) {
+            const btn = document.getElementById("ask-gemini-btn");
+            if (!btn) return;
+            btn.textContent = hasGeminiResults
+                ? `✨ Genera altre ${recipeCount} ricette con Gemini`
+                : `✨ Cerca anche con Gemini (Genera ${recipeCount} ricette)`;
+        }
+
+        function searchLocalRecipes(type, label) {
+            if (type === 'name') {
+                const q = normalizeSearchText(label);
+                const terms = q.split(/\s+/).filter(Boolean);
+                const matches = [];
+
+                savedRecipes.forEach(r => {
+                    const normName = normalizeSearchText(r.name);
+                    const normCat = normalizeSearchText(r._category || r.category);
+                    const normIngs = (r.ingredients || []).map(normalizeSearchText).join(" ");
+
+                    const fullInName = normName.includes(q);
+                    const allTermsInName = terms.length > 0 && terms.every(t => normName.includes(t));
+                    const allTermsAnywhere = terms.length > 0 && terms.every(t =>
+                        normName.includes(t) || normCat.includes(t) || normIngs.includes(t)
+                    );
+
+                    if (fullInName || allTermsInName) {
+                        matches.push({ recipe: r, score: fullInName ? 3 : 2, matchLabel: null });
+                    } else if (allTermsAnywhere) {
+                        matches.push({ recipe: r, score: 1, matchLabel: null });
+                    }
+                });
+
+                matches.sort((a, b) => b.score - a.score);
+                return matches;
+            }
+
+            const normTags = ingredientsList.map(normalizeSearchText).filter(Boolean);
+            const total = normTags.length;
+            const matches = [];
+
+            savedRecipes.forEach(r => {
+                const haystack = normalizeSearchText(r.name) + " " + (r.ingredients || []).map(normalizeSearchText).join(" ");
+                let matched = 0;
+                normTags.forEach(tag => {
+                    if (haystack.includes(tag)) matched++;
+                });
+                if (matched > 0) {
+                    matches.push({
+                        recipe: r,
+                        matched,
+                        total,
+                        matchLabel: `✓ ${matched} su ${total} ingredienti`
+                    });
+                }
+            });
+
+            matches.sort((a, b) => b.matched - a.matched);
+            return matches;
+        }
+
+        function populateCustomCategorySelect() {
+            const sel = document.getElementById("custom-category");
+            if (!sel) return;
+            sel.innerHTML = "";
+            RECIPE_CATEGORIES.forEach(c => {
+                const opt = document.createElement("option");
+                opt.value = c.id;
+                opt.textContent = `${c.icon} ${c.label}`;
+                sel.appendChild(opt);
+            });
+            sel.value = "Primi";
+        }
+
+        function syncDefaultEmojiForCategory() {
+            const catEl = document.getElementById("custom-category");
+            const emojiEl = document.getElementById("custom-emoji");
+            if (!catEl || !emojiEl) return;
+            const currentEmoji = emojiEl.value.trim();
+            const isCategoryIcon = !currentEmoji || RECIPE_CATEGORIES.some(c => c.icon === currentEmoji);
+            if (isCategoryIcon) {
+                emojiEl.value = getCategoryMeta(catEl.value).icon;
+            }
+        }
+
+        function showArchiveStatus(msg) {
+            const statusEl = document.getElementById("defaults-status");
+            if (!statusEl) return;
+            statusEl.textContent = msg;
+            statusEl.hidden = !msg;
+        }
+
+        function openRecipeForm(recipeToEdit = null) {
+            const formCard = document.getElementById("recipe-form-card");
+            const titleEl = document.getElementById("recipe-form-title");
+            const submitEl = document.getElementById("recipe-form-submit");
+            if (!formCard) return;
+
+            if (recipeToEdit) {
+                editingRecipeId = getRecipeId(recipeToEdit);
+                titleEl.textContent = "✏️ Modifica ricetta";
+                submitEl.textContent = "💾 Aggiorna ricetta";
+                document.getElementById("custom-name").value = recipeToEdit.name || "";
+                document.getElementById("custom-category").value = normalizeCategory(recipeToEdit._category || recipeToEdit.category);
+                document.getElementById("custom-time").value = recipeToEdit.time || "";
+                document.getElementById("custom-servings").value = recipeToEdit.servings || "";
+                document.getElementById("custom-difficulty").value = recipeToEdit.difficulty || "Facile";
+                document.getElementById("custom-emoji").value = recipeToEdit.emoji || getCategoryMeta(recipeToEdit._category || recipeToEdit.category).icon;
+                document.getElementById("custom-ingredients").value = (recipeToEdit.ingredients || []).join("\n");
+                document.getElementById("custom-steps").value = (recipeToEdit.steps || []).join("\n");
+                document.getElementById("custom-tip").value = recipeToEdit.tip || "";
+            } else {
+                editingRecipeId = null;
+                titleEl.textContent = "✍️ Nuova ricetta personale";
+                submitEl.textContent = "💾 Salva ricetta";
+                formCard.reset();
+                const defaultCat = (selectedSavedCategory !== "Tutte" && selectedSavedCategory !== "Mie") ? selectedSavedCategory : "Primi";
+                document.getElementById("custom-category").value = defaultCat;
+                document.getElementById("custom-difficulty").value = "Facile";
+                document.getElementById("custom-emoji").value = getCategoryMeta(defaultCat).icon;
+            }
+
+            formCard.hidden = false;
+            formCard.scrollIntoView({ behavior: "smooth", block: "start" });
+            document.getElementById("custom-name").focus();
+        }
+
+        function closeRecipeForm() {
+            const formCard = document.getElementById("recipe-form-card");
+            if (formCard) {
+                formCard.hidden = true;
+                formCard.reset();
+            }
+            editingRecipeId = null;
+        }
+
+        function saveCustomRecipeForm(event) {
+            event.preventDefault();
+            const name = document.getElementById("custom-name").value.trim();
+            const category = normalizeCategory(document.getElementById("custom-category").value);
+            const time = document.getElementById("custom-time").value.trim() || "—";
+            const servings = document.getElementById("custom-servings").value.trim() || "—";
+            const difficulty = document.getElementById("custom-difficulty").value || "Facile";
+            const emoji = document.getElementById("custom-emoji").value.trim() || getCategoryMeta(category).icon;
+            const ingredients = document.getElementById("custom-ingredients").value
+                .split(/\r?\n/)
+                .map(line => line.replace(/^[•\-*]\s*/, "").trim())
+                .filter(Boolean);
+            const steps = document.getElementById("custom-steps").value
+                .split(/\r?\n/)
+                .map(line => line.replace(/^\d+[\).\s-]+/, "").trim())
+                .filter(Boolean);
+            const tip = document.getElementById("custom-tip").value.trim();
+
+            if (!name || ingredients.length === 0 || steps.length === 0) {
+                alert("Inserisci almeno il nome del piatto, un ingrediente e un passaggio di preparazione.");
+                return;
+            }
+
+            if (editingRecipeId) {
+                const idx = savedRecipes.findIndex(item => getRecipeId(item) === editingRecipeId);
+                if (idx >= 0) {
+                    const existing = savedRecipes[idx];
+                    savedRecipes[idx] = Object.assign({}, existing, {
+                        name,
+                        emoji,
+                        category,
+                        _category: category,
+                        time,
+                        servings,
+                        difficulty,
+                        ingredients,
+                        steps,
+                        tip
+                    });
+                    persistSavedRecipes();
+                    renderSavedRecipes();
+                    showArchiveStatus(`Ricetta «${name}» aggiornata.`);
+                }
+            } else {
+                const newRecipe = {
+                    _savedId: "custom_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                    _savedAt: new Date().toLocaleDateString("it-IT"),
+                    _category: category,
+                    _isCustom: true,
+                    name,
+                    emoji,
+                    category,
+                    time,
+                    servings,
+                    difficulty,
+                    ingredients,
+                    steps,
+                    tip
+                };
+                savedRecipes.unshift(newRecipe);
+                persistSavedRecipes();
+                updateSavedTabCount();
+                renderSavedRecipes();
+                showArchiveStatus(`Nuova ricetta personale «${name}» salvata in ${category}.`);
+            }
+
+            closeRecipeForm();
+        }
+
+        function exportSavedRecipes() {
+            const payload = {
+                app: "Il Mio Chef",
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                savedRecipes,
+                deletedDefaultIds
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const dateStr = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `il-mio-chef-ricette-${dateStr}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showArchiveStatus(`Backup esportato (${savedRecipes.length} ricette).`);
+        }
+
+        function triggerImportRecipes() {
+            const input = document.getElementById("import-json-input");
+            if (input) {
+                input.value = "";
+                input.click();
+            }
+        }
+
+        function importSavedRecipes(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    const incoming = Array.isArray(parsed)
+                        ? parsed
+                        : (Array.isArray(parsed.savedRecipes) ? parsed.savedRecipes : null);
+
+                    if (!incoming) {
+                        alert("Il file selezionato non contiene un backup valido di Il Mio Chef.");
+                        return;
+                    }
+
+                    let addedCount = 0;
+                    incoming.forEach(item => {
+                        if (!item || !item.name) return;
+                        const normalized = Object.assign({}, item, {
+                            _category: normalizeCategory(item._category || item.category),
+                            _savedAt: item._savedAt || new Date().toLocaleDateString("it-IT")
+                        });
+                        const id = getRecipeId(normalized);
+                        normalized._savedId = id;
+                        if (!savedRecipes.some(existing => getRecipeId(existing) === id)) {
+                            savedRecipes.push(normalized);
+                            addedCount++;
+                        }
+                    });
+
+                    if (Array.isArray(parsed.deletedDefaultIds)) {
+                        parsed.deletedDefaultIds.forEach(id => {
+                            if (!deletedDefaultIds.includes(id)) deletedDefaultIds.push(id);
+                        });
+                        persistDeletedDefaults();
+                    }
+
+                    persistSavedRecipes();
+                    updateSavedTabCount();
+                    updateLoadDefaultsButton();
+                    renderSavedRecipes();
+                    showArchiveStatus(
+                        addedCount > 0
+                            ? `Importazione completata: aggiunte ${addedCount} nuove ricette al tuo archivio.`
+                            : "Nessuna nuova ricetta importata: erano già tutte presenti nel tuo archivio."
+                    );
+                } catch (err) {
+                    alert("Errore durante l'importazione del file JSON: " + err.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function normalizeCategory(raw) {
+            const val = (raw || "").trim().toLowerCase();
+            if (!val) return "Altro";
+            const direct = RECIPE_CATEGORIES.find(c => c.id.toLowerCase() === val);
+            if (direct) return direct.id;
+            if (val.includes("aperitiv")) return "Aperitivi";
+            if (val.includes("antipast")) return "Antipasti";
+            if (val.includes("prim")) return "Primi";
+            if (val.includes("second")) return "Secondi";
+            if (val.includes("contorn")) return "Contorni";
+            if (val.includes("unic")) return "Piatti unici";
+            if (val.includes("dolc") || val.includes("dessert")) return "Dolci";
+            return "Altro";
+        }
+
+        function getCategoryMeta(catId) {
+            const norm = normalizeCategory(catId);
+            return RECIPE_CATEGORIES.find(c => c.id === norm) || RECIPE_CATEGORIES[RECIPE_CATEGORIES.length - 1];
+        }
+
+        function loadDeletedDefaults() {
+            try {
+                const raw = localStorage.getItem(DELETED_DEFAULTS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                deletedDefaultIds = Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                console.warn("Impossibile leggere il registro ricette eliminate:", e);
+                deletedDefaultIds = [];
+            }
+        }
+
+        function persistDeletedDefaults() {
+            try {
+                localStorage.setItem(DELETED_DEFAULTS_KEY, JSON.stringify(deletedDefaultIds));
+            } catch (e) {
+                console.warn("Impossibile salvare il registro ricette eliminate:", e);
+            }
+        }
+
+        function isDefaultRecipeId(id) {
+            return DEFAULT_RECIPES.some(r => r._savedId === id);
+        }
+
+        function getAvailableDefaultRecipes() {
+            return DEFAULT_RECIPES.filter(def =>
+                !deletedDefaultIds.includes(def._savedId) &&
+                !savedRecipes.some(saved => getRecipeId(saved) === def._savedId)
+            );
+        }
+
+        function updateLoadDefaultsButton() {
+            const btn = document.getElementById("load-defaults-btn");
+            if (!btn) return;
+            const remaining = getAvailableDefaultRecipes().length;
+            if (remaining === 0) {
+                btn.disabled = true;
+                btn.textContent = "✅ Ricettario base caricato";
+            } else {
+                btn.disabled = false;
+                btn.textContent = `📖 Carica ricettario base (${remaining})`;
+            }
+        }
+
+        function loadDefaultRecipes() {
+            const toAdd = getAvailableDefaultRecipes();
+            if (toAdd.length === 0) {
+                updateLoadDefaultsButton();
+                showArchiveStatus("Tutte le ricette disponibili del ricettario base sono già presenti (quelle che hai eliminato restano rimosse).");
+                return;
+            }
+
+            const today = new Date().toLocaleDateString("it-IT");
+            toAdd.forEach(def => {
+                savedRecipes.push(Object.assign({}, def, {
+                    _savedId: def._savedId,
+                    _savedAt: today,
+                    _category: normalizeCategory(def.category),
+                    _isDefault: true
+                }));
+            });
+
+            persistSavedRecipes();
+            updateSavedTabCount();
+            updateLoadDefaultsButton();
+            renderSavedRecipes();
+            showArchiveStatus(`Caricate ${toAdd.length} ricette nel tuo archivio. Puoi ricatalogarle, modificarle o eliminarle in qualsiasi momento.`);
+        }
+
+        function loadSavedRecipes() {
+            try {
+                const raw = localStorage.getItem(SAVED_RECIPES_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                savedRecipes = Array.isArray(parsed)
+                    ? parsed.map(item => Object.assign({}, item, {
+                        _category: normalizeCategory(item._category || item.category)
+                    }))
+                    : [];
+            } catch (e) {
+                console.warn("Impossibile leggere le ricette salvate:", e);
+                savedRecipes = [];
+            }
+        }
+
+        function persistSavedRecipes() {
+            try {
+                localStorage.setItem(SAVED_RECIPES_KEY, JSON.stringify(savedRecipes));
+            } catch (e) {
+                alert("Impossibile salvare la ricetta nella memoria del browser: " + e.message);
+            }
+        }
+
+        function getRecipeId(recipe) {
+            if (recipe._savedId) return recipe._savedId;
+            return ((recipe.name || "").trim().toLowerCase() + "|" + (recipe.time || "").trim().toLowerCase());
+        }
+
+        function isRecipeSaved(recipe) {
+            const id = getRecipeId(recipe);
+            return savedRecipes.some(item => getRecipeId(item) === id);
+        }
+
+        function updateSavedTabCount() {
+            const tabBtn = document.getElementById("tab-saved-btn");
+            if (tabBtn) tabBtn.textContent = `❤️ Salvate (${savedRecipes.length})`;
+        }
+
+        function updateRecipeCategory(recipeId, newCategory) {
+            const target = savedRecipes.find(item => getRecipeId(item) === recipeId);
+            if (!target) return;
+            target._category = normalizeCategory(newCategory);
+            persistSavedRecipes();
+            renderSavedRecipes();
+        }
+
+        function toggleSaveRecipe(recipe, btnEl, isSavedView) {
+            const id = getRecipeId(recipe);
+            const idx = savedRecipes.findIndex(item => getRecipeId(item) === id);
+
+            if (idx >= 0) {
+                const recipeName = recipe.name || "questa ricetta";
+                const confirmed = confirm(`Vuoi davvero eliminare «${recipeName}» dalle ricette salvate?\nL'operazione è definitiva.`);
+                if (!confirmed) return;
+
+                savedRecipes.splice(idx, 1);
+                if (isDefaultRecipeId(id) && !deletedDefaultIds.includes(id)) {
+                    deletedDefaultIds.push(id);
+                    persistDeletedDefaults();
+                }
+
+                persistSavedRecipes();
+                updateSavedTabCount();
+                updateLoadDefaultsButton();
+                if (isSavedView) {
+                    renderSavedRecipes();
+                } else if (btnEl) {
+                    btnEl.classList.remove("saved");
+                    btnEl.textContent = "🤍 Salva";
+                }
+            } else {
+                const copy = Object.assign({}, recipe, {
+                    _savedId: id,
+                    _savedAt: new Date().toLocaleDateString("it-IT"),
+                    _category: normalizeCategory(recipe._category || recipe.category)
+                });
+                savedRecipes.unshift(copy);
+                persistSavedRecipes();
+                updateSavedTabCount();
+                updateLoadDefaultsButton();
+                if (btnEl) {
+                    btnEl.classList.add("saved");
+                    btnEl.textContent = "❤️ Salvata";
+                }
+            }
+        }
 
         function updateModelUI() {
             const selectEl = document.getElementById("model-select");
@@ -271,9 +1270,17 @@
             currentTab = tab;
             document.getElementById("tab-name-btn").classList.toggle("active", tab === 'name');
             document.getElementById("tab-ing-btn").classList.toggle("active", tab === 'ing');
+            document.getElementById("tab-saved-btn").classList.toggle("active", tab === 'saved');
             document.getElementById("section-name").style.display = tab === 'name' ? 'block' : 'none';
             document.getElementById("section-ing").style.display = tab === 'ing' ? 'block' : 'none';
+            document.getElementById("section-saved").style.display = tab === 'saved' ? 'block' : 'none';
             resetUI();
+            if (tab === 'saved') {
+                updateLoadDefaultsButton();
+                renderSavedRecipes();
+            } else {
+                closeRecipeForm();
+            }
         }
 
         function addIngredientTag() {
@@ -324,7 +1331,10 @@
         }
 
         function resetUI() {
+            lastSearch = null;
+            document.getElementById("local-recipes-list").innerHTML = "";
             document.getElementById("recipes-list").innerHTML = "";
+            document.getElementById("gemini-results-block").style.display = "none";
             document.getElementById("results-view").style.display = "none";
             document.getElementById("error-view").style.display = "none";
             document.getElementById("loading-view").style.display = "none";
@@ -346,28 +1356,70 @@
             return fetch(url, options);
         }
 
-        async function handleSearch(type) {
+        function handleSearch(type) {
             const inputEl = type === 'name' ? document.getElementById("dish-input") : null;
             const label = type === 'name' ? (inputEl ? inputEl.value.trim() : "") : "i tuoi ingredienti";
             
             if (type === 'name' && !label) return;
             if (type === 'ing' && ingredientsList.length === 0) return;
 
-            const prompt = type === 'name' 
-                ? `Dammi ${recipeCount} ricette per: "${label}"` 
-                : `Ho questi ingredienti: ${ingredientsList.join(", ")}. Dammi ${recipeCount} ricette creative.`;
-
             resetUI();
+            lastSearch = {
+                type,
+                label,
+                ingredients: ingredientsList.slice()
+            };
+
+            document.getElementById("results-label").innerText = label;
+
+            const localMatches = searchLocalRecipes(type, label);
+            const localTitle = document.getElementById("local-results-title");
+            const localContainer = document.getElementById("local-recipes-list");
+            localTitle.textContent = `📚 Trovate nel tuo archivio (${localMatches.length})`;
+            localContainer.innerHTML = "";
+
+            if (localMatches.length === 0) {
+                const note = document.createElement("div");
+                note.className = "local-empty-note";
+                note.textContent = savedRecipes.length === 0
+                    ? "Il tuo archivio locale è ancora vuoto. Puoi premere il pulsante qui sotto per chiedere a Gemini oppure caricare il ricettario base in «❤️ Salvate»."
+                    : "Nessuna corrispondenza trovata nel tuo archivio locale. Puoi chiedere nuove proposte a Gemini qui sotto.";
+                localContainer.appendChild(note);
+            } else {
+                localMatches.forEach((item, idx) => {
+                    localContainer.appendChild(createRecipeCard(item.recipe, idx, "loc", false, item.matchLabel));
+                });
+                toggleCard(0, "loc");
+            }
+
+            updateGeminiCtaLabel(false);
+            const askBtn = document.getElementById("ask-gemini-btn");
+            if (askBtn) askBtn.disabled = false;
+            document.getElementById("results-view").style.display = "block";
+        }
+
+        async function searchWithGemini() {
+            if (!lastSearch) return;
+
+            const prompt = lastSearch.type === 'name'
+                ? `Dammi ${recipeCount} ricette per: "${lastSearch.label}"`
+                : `Ho questi ingredienti: ${lastSearch.ingredients.join(", ")}. Dammi ${recipeCount} ricette creative.`;
+
+            const askBtn = document.getElementById("ask-gemini-btn");
+            if (askBtn) askBtn.disabled = true;
+            document.getElementById("error-view").style.display = "none";
             document.getElementById("loading-view").style.display = "block";
-            
+
             try {
                 const recipes = await callGemini(prompt);
-                renderRecipes(recipes, label);
+                renderRecipes(recipes, lastSearch.label);
+                updateGeminiCtaLabel(true);
             } catch (e) {
                 document.getElementById("error-text").innerText = e.message;
                 document.getElementById("error-view").style.display = "block";
             } finally {
                 document.getElementById("loading-view").style.display = "none";
+                if (askBtn) askBtn.disabled = false;
             }
         }
 
@@ -421,135 +1473,332 @@
             }
         }
 
+        function createRecipeCard(r, idx, prefix, isSavedView, matchLabel = null) {
+            const diffClass = (r.difficulty || "Facile").toLowerCase();
+            const catMeta = getCategoryMeta(r._category || r.category);
+
+            // Card wrapper
+            const card = document.createElement("div");
+            card.className = "recipe-card" + (r._isCustom ? " custom-recipe" : "");
+
+            // Header
+            const header = document.createElement("div");
+            header.className = "recipe-header";
+            header.addEventListener("click", () => toggleCard(idx, prefix));
+
+            const emojiSpan = document.createElement("span");
+            emojiSpan.style.fontSize = "36px";
+            emojiSpan.textContent = r.emoji || "🍽";
+
+            const headerInfo = document.createElement("div");
+            headerInfo.style.flex = "1";
+
+            const titleDiv = document.createElement("div");
+            titleDiv.style.cssText = "font-size:1.1rem; font-weight:700; color:var(--brown); margin-bottom:6px;";
+            titleDiv.textContent = r.name;
+
+            const metaDiv = document.createElement("div");
+            metaDiv.style.cssText = "display:flex; gap:10px; flex-wrap:wrap; align-items:center;";
+
+            if (r._isCustom) {
+                const customBadge = document.createElement("span");
+                customBadge.className = "badge badge-custom";
+                customBadge.textContent = "✍️ Mia ricetta";
+                metaDiv.appendChild(customBadge);
+            }
+
+            if (matchLabel) {
+                const matchBadge = document.createElement("span");
+                matchBadge.className = "badge badge-match";
+                matchBadge.textContent = matchLabel;
+                metaDiv.appendChild(matchBadge);
+            }
+
+            const timeSpan = document.createElement("span");
+            timeSpan.style.cssText = "font-size:13px; color:var(--muted);";
+            timeSpan.textContent = "⏱ " + (r.time || "");
+
+            const servSpan = document.createElement("span");
+            servSpan.style.cssText = "font-size:13px; color:var(--muted);";
+            servSpan.textContent = "👥 " + (r.servings || "");
+
+            const badge = document.createElement("span");
+            badge.className = "badge badge-" + diffClass;
+            badge.textContent = r.difficulty || "Facile";
+
+            metaDiv.appendChild(timeSpan);
+            metaDiv.appendChild(servSpan);
+            metaDiv.appendChild(badge);
+
+            if (isSavedView) {
+                const catSelect = document.createElement("select");
+                catSelect.className = "cat-select";
+                catSelect.setAttribute("aria-label", "Categoria ricetta");
+                RECIPE_CATEGORIES.forEach(c => {
+                    const opt = document.createElement("option");
+                    opt.value = c.id;
+                    opt.textContent = `${c.icon} ${c.label}`;
+                    if (c.id === catMeta.id) opt.selected = true;
+                    catSelect.appendChild(opt);
+                });
+                catSelect.addEventListener("click", (e) => e.stopPropagation());
+                catSelect.addEventListener("change", (e) => {
+                    e.stopPropagation();
+                    updateRecipeCategory(getRecipeId(r), e.target.value);
+                });
+                metaDiv.appendChild(catSelect);
+
+                if (r._savedAt) {
+                    const dateSpan = document.createElement("span");
+                    dateSpan.style.cssText = "font-size:12px; color:var(--muted); font-style:italic;";
+                    dateSpan.textContent = "Salvata il " + r._savedAt;
+                    metaDiv.appendChild(dateSpan);
+                }
+            } else {
+                const catBadge = document.createElement("span");
+                catBadge.className = "badge badge-cat";
+                catBadge.textContent = `${catMeta.icon} ${catMeta.label}`;
+                metaDiv.appendChild(catBadge);
+            }
+
+            headerInfo.appendChild(titleDiv);
+            headerInfo.appendChild(metaDiv);
+
+            const actions = document.createElement("div");
+            actions.className = "recipe-actions";
+
+            const actionsRow = document.createElement("div");
+            actionsRow.className = "recipe-actions-row";
+
+            if (isSavedView) {
+                const editBtn = document.createElement("button");
+                editBtn.type = "button";
+                editBtn.className = "edit-btn";
+                editBtn.textContent = "✏️ Modifica";
+                editBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    openRecipeForm(r);
+                });
+                actionsRow.appendChild(editBtn);
+            }
+
+            const saveBtn = document.createElement("button");
+            saveBtn.type = "button";
+            const saved = isRecipeSaved(r);
+            saveBtn.className = "save-btn" + (saved && !isSavedView ? " saved" : "");
+            saveBtn.textContent = isSavedView ? "🗑️ Rimuovi" : (saved ? "❤️ Salvata" : "🤍 Salva");
+            saveBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                toggleSaveRecipe(r, saveBtn, isSavedView);
+            });
+            actionsRow.appendChild(saveBtn);
+
+            const arrow = document.createElement("span");
+            arrow.id = `arrow-${prefix}-${idx}`;
+            arrow.style.fontSize = "13px";
+            arrow.textContent = "▼ apri";
+
+            actions.appendChild(actionsRow);
+            actions.appendChild(arrow);
+
+            header.appendChild(emojiSpan);
+            header.appendChild(headerInfo);
+            header.appendChild(actions);
+
+            // Body
+            const body = document.createElement("div");
+            body.className = "recipe-body";
+            body.id = `body-${prefix}-${idx}`;
+
+            const divider = document.createElement("div");
+            divider.style.cssText = "height:1px; background:var(--border); margin-bottom:20px;";
+            body.appendChild(divider);
+
+            const grid = document.createElement("div");
+            grid.className = "recipe-grid";
+
+            // Ingredients column
+            const ingCol = document.createElement("div");
+            const ingTitle = document.createElement("div");
+            ingTitle.style.cssText = "font-weight:700; color:var(--brown); margin-bottom:8px;";
+            ingTitle.textContent = "📋 Ingredienti";
+            ingCol.appendChild(ingTitle);
+            (r.ingredients || []).forEach(ing => {
+                const d = document.createElement("div");
+                d.style.cssText = "font-size:13px; margin-bottom:4px; color:var(--muted);";
+                d.textContent = "• " + ing;
+                ingCol.appendChild(d);
+            });
+
+            // Steps column
+            const stepsCol = document.createElement("div");
+            const stepsTitle = document.createElement("div");
+            stepsTitle.style.cssText = "font-weight:700; color:var(--brown); margin-bottom:8px;";
+            stepsTitle.textContent = "👨‍🍳 Preparazione";
+            stepsCol.appendChild(stepsTitle);
+            (r.steps || []).forEach((s, i) => {
+                const row = document.createElement("div");
+                row.style.cssText = "display:flex; gap:10px; margin-bottom:10px;";
+                const num = document.createElement("span");
+                num.className = "step-num";
+                num.textContent = i + 1;
+                const txt = document.createElement("span");
+                txt.style.cssText = "font-size:13px; line-height:1.4; color:var(--muted);";
+                txt.textContent = s;
+                row.appendChild(num);
+                row.appendChild(txt);
+                stepsCol.appendChild(row);
+            });
+            if (r.tip) {
+                const tip = document.createElement("div");
+                tip.style.cssText = "margin-top:15px; padding:10px; background:rgba(201,148,58,0.1); border-radius:8px; font-size:12px; color:var(--brown);";
+                const tipLabel = document.createElement("strong");
+                tipLabel.textContent = "💡 Tip: ";
+                const tipText = document.createTextNode(r.tip);
+                tip.appendChild(tipLabel);
+                tip.appendChild(tipText);
+                stepsCol.appendChild(tip);
+            }
+
+            grid.appendChild(ingCol);
+            grid.appendChild(stepsCol);
+            body.appendChild(grid);
+
+            card.appendChild(header);
+            card.appendChild(body);
+            return card;
+        }
+
         function renderRecipes(recipes, labelText) {
             document.getElementById("results-label").innerText = labelText;
+            const titleEl = document.getElementById("gemini-results-title");
+            if (titleEl) titleEl.textContent = `✨ Proposte da Gemini (${recipes.length})`;
+
             const container = document.getElementById("recipes-list");
             container.innerHTML = "";
 
             recipes.forEach((r, idx) => {
-                const diffClass = (r.difficulty || "Facile").toLowerCase();
-
-                // Card wrapper
-                const card = document.createElement("div");
-                card.className = "recipe-card";
-
-                // Header
-                const header = document.createElement("div");
-                header.className = "recipe-header";
-                header.addEventListener("click", () => toggleCard(idx));
-
-                const emojiSpan = document.createElement("span");
-                emojiSpan.style.fontSize = "36px";
-                emojiSpan.textContent = r.emoji || "🍽";
-
-                const headerInfo = document.createElement("div");
-                headerInfo.style.flex = "1";
-
-                const titleDiv = document.createElement("div");
-                titleDiv.style.cssText = "font-size:1.1rem; font-weight:700; color:var(--brown); margin-bottom:6px;";
-                titleDiv.textContent = r.name;
-
-                const metaDiv = document.createElement("div");
-                metaDiv.style.cssText = "display:flex; gap:12px; flex-wrap:wrap;";
-
-                const timeSpan = document.createElement("span");
-                timeSpan.style.cssText = "font-size:13px; color:var(--muted);";
-                timeSpan.textContent = "⏱ " + (r.time || "");
-
-                const servSpan = document.createElement("span");
-                servSpan.style.cssText = "font-size:13px; color:var(--muted);";
-                servSpan.textContent = "👥 " + (r.servings || "");
-
-                const badge = document.createElement("span");
-                badge.className = "badge badge-" + diffClass;
-                badge.textContent = r.difficulty || "Facile";
-
-                metaDiv.appendChild(timeSpan);
-                metaDiv.appendChild(servSpan);
-                metaDiv.appendChild(badge);
-                headerInfo.appendChild(titleDiv);
-                headerInfo.appendChild(metaDiv);
-
-                const arrow = document.createElement("span");
-                arrow.id = "arrow-" + idx;
-                arrow.style.fontSize = "13px";
-                arrow.textContent = "▼ apri";
-
-                header.appendChild(emojiSpan);
-                header.appendChild(headerInfo);
-                header.appendChild(arrow);
-
-                // Body
-                const body = document.createElement("div");
-                body.className = "recipe-body";
-                body.id = "body-" + idx;
-
-                const divider = document.createElement("div");
-                divider.style.cssText = "height:1px; background:var(--border); margin-bottom:20px;";
-                body.appendChild(divider);
-
-                const grid = document.createElement("div");
-                grid.className = "recipe-grid";
-
-                // Ingredients column
-                const ingCol = document.createElement("div");
-                const ingTitle = document.createElement("div");
-                ingTitle.style.cssText = "font-weight:700; color:var(--brown); margin-bottom:8px;";
-                ingTitle.textContent = "📋 Ingredienti";
-                ingCol.appendChild(ingTitle);
-                (r.ingredients || []).forEach(ing => {
-                    const d = document.createElement("div");
-                    d.style.cssText = "font-size:13px; margin-bottom:4px; color:var(--muted);";
-                    d.textContent = "• " + ing;
-                    ingCol.appendChild(d);
-                });
-
-                // Steps column
-                const stepsCol = document.createElement("div");
-                const stepsTitle = document.createElement("div");
-                stepsTitle.style.cssText = "font-weight:700; color:var(--brown); margin-bottom:8px;";
-                stepsTitle.textContent = "👨‍🍳 Preparazione";
-                stepsCol.appendChild(stepsTitle);
-                (r.steps || []).forEach((s, i) => {
-                    const row = document.createElement("div");
-                    row.style.cssText = "display:flex; gap:10px; margin-bottom:10px;";
-                    const num = document.createElement("span");
-                    num.className = "step-num";
-                    num.textContent = i + 1;
-                    const txt = document.createElement("span");
-                    txt.style.cssText = "font-size:13px; line-height:1.4; color:var(--muted);";
-                    txt.textContent = s;
-                    row.appendChild(num);
-                    row.appendChild(txt);
-                    stepsCol.appendChild(row);
-                });
-                if (r.tip) {
-                    const tip = document.createElement("div");
-                    tip.style.cssText = "margin-top:15px; padding:10px; background:rgba(201,148,58,0.1); border-radius:8px; font-size:12px; color:var(--brown);";
-                    const tipLabel = document.createElement("strong");
-                    tipLabel.textContent = "💡 Tip: ";
-                    const tipText = document.createTextNode(r.tip);
-                    tip.appendChild(tipLabel);
-                    tip.appendChild(tipText);
-                    stepsCol.appendChild(tip);
-                }
-
-                grid.appendChild(ingCol);
-                grid.appendChild(stepsCol);
-                body.appendChild(grid);
-
-                card.appendChild(header);
-                card.appendChild(body);
-                container.appendChild(card);
+                container.appendChild(createRecipeCard(r, idx, "res", false));
             });
 
+            document.getElementById("gemini-results-block").style.display = "block";
             document.getElementById("results-view").style.display = "block";
-            if (recipes.length > 0) toggleCard(0);
+            if (recipes.length > 0) toggleCard(0, "res");
         }
 
-        function toggleCard(idx) {
-            const body = document.getElementById(`body-${idx}`);
-            const arrow = document.getElementById(`arrow-${idx}`);
+        function renderCategoryFilters() {
+            const wrapper = document.getElementById("saved-category-filters");
+            if (!wrapper) return;
+            wrapper.innerHTML = "";
+
+            const counts = {};
+            RECIPE_CATEGORIES.forEach(c => { counts[c.id] = 0; });
+            let customCount = 0;
+            savedRecipes.forEach(r => {
+                const cat = normalizeCategory(r._category || r.category);
+                counts[cat] = (counts[cat] || 0) + 1;
+                if (r._isCustom) customCount++;
+            });
+
+            const allBtn = document.createElement("button");
+            allBtn.type = "button";
+            allBtn.className = "cat-chip" + (selectedSavedCategory === "Tutte" ? " active" : "");
+            allBtn.textContent = `📚 Tutte (${savedRecipes.length})`;
+            allBtn.addEventListener("click", () => {
+                selectedSavedCategory = "Tutte";
+                renderSavedRecipes();
+            });
+            wrapper.appendChild(allBtn);
+
+            const customBtn = document.createElement("button");
+            customBtn.type = "button";
+            customBtn.className = "cat-chip custom-chip"
+                + (selectedSavedCategory === "Mie" ? " active" : "")
+                + (customCount === 0 && selectedSavedCategory !== "Mie" ? " empty-cat" : "");
+            customBtn.textContent = `✍️ Mie ricette (${customCount})`;
+            customBtn.addEventListener("click", () => {
+                selectedSavedCategory = "Mie";
+                renderSavedRecipes();
+            });
+            wrapper.appendChild(customBtn);
+
+            RECIPE_CATEGORIES.forEach(c => {
+                const count = counts[c.id] || 0;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "cat-chip"
+                    + (selectedSavedCategory === c.id ? " active" : "")
+                    + (count === 0 && selectedSavedCategory !== c.id ? " empty-cat" : "");
+                btn.textContent = `${c.icon} ${c.label} (${count})`;
+                btn.addEventListener("click", () => {
+                    selectedSavedCategory = c.id;
+                    renderSavedRecipes();
+                });
+                wrapper.appendChild(btn);
+            });
+        }
+
+        function renderSavedRecipes() {
+            renderCategoryFilters();
+
+            const container = document.getElementById("saved-recipes-list");
+            if (!container) return;
+            container.innerHTML = "";
+
+            const filterInput = document.getElementById("saved-filter-input");
+            const query = filterInput ? filterInput.value.trim().toLowerCase() : "";
+
+            const filtered = savedRecipes.filter(r => {
+                const cat = normalizeCategory(r._category || r.category);
+                if (selectedSavedCategory === "Mie" && !r._isCustom) return false;
+                if (selectedSavedCategory !== "Tutte" && selectedSavedCategory !== "Mie" && cat !== selectedSavedCategory) return false;
+                if (!query) return true;
+                const inName = (r.name || "").toLowerCase().includes(query);
+                const inIng = (r.ingredients || []).some(ing => ing.toLowerCase().includes(query));
+                const inCat = cat.toLowerCase().includes(query);
+                const inCustom = r._isCustom && ("mia ricetta mie ricette personale".includes(query));
+                return inName || inIng || inCat || inCustom;
+            });
+
+            if (filtered.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "card empty-saved";
+                empty.textContent = savedRecipes.length === 0
+                    ? "Non hai ancora salvato nessuna ricetta. Premi «➕ Nuova ricetta», «📖 Carica ricettario base» oppure salva una ricetta dalle ricerche."
+                    : selectedSavedCategory === "Mie"
+                        ? "Non hai ancora aggiunto nessuna ricetta personale. Premi «➕ Nuova ricetta» per crearne una."
+                        : selectedSavedCategory !== "Tutte"
+                            ? `Nessuna ricetta archiviata nella categoria «${selectedSavedCategory}»${query ? " con questo filtro" : ""}.`
+                            : "Nessuna ricetta salvata corrisponde al filtro inserito.";
+                container.appendChild(empty);
+                return;
+            }
+
+            let cardIdx = 0;
+            if (selectedSavedCategory === "Tutte" || selectedSavedCategory === "Mie") {
+                RECIPE_CATEGORIES.forEach(c => {
+                    const groupItems = filtered.filter(r => normalizeCategory(r._category || r.category) === c.id);
+                    if (groupItems.length === 0) return;
+
+                    const groupTitle = document.createElement("div");
+                    groupTitle.className = "cat-group-title";
+                    groupTitle.textContent = `${c.icon} ${c.label} (${groupItems.length})`;
+                    container.appendChild(groupTitle);
+
+                    groupItems.forEach(r => {
+                        container.appendChild(createRecipeCard(r, cardIdx++, "saved", true));
+                    });
+                });
+            } else {
+                filtered.forEach(r => {
+                    container.appendChild(createRecipeCard(r, cardIdx++, "saved", true));
+                });
+            }
+        }
+
+        function toggleCard(idx, prefix = "res") {
+            const body = document.getElementById(`body-${prefix}-${idx}`);
+            const arrow = document.getElementById(`arrow-${prefix}-${idx}`);
             if(!body || !arrow) return;
             
             const isOpen = body.style.display === "block";
@@ -606,7 +1855,3 @@
 </script>
 </body>
 </html>
-
-
-
-
