@@ -21,27 +21,28 @@
         }
         body { font-family: "Georgia", serif; background: var(--cream); color: var(--text); margin: 0; padding: 0; }
         
-        /* Barra utilità in alto a destra (API a comparsa + Manuale) */
-        .top-utility-bar { background: var(--warm); padding: 12px 20px 0; display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .utility-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--border); background: white; color: var(--brown); font-family: "Georgia", serif; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+        /* Pulsanti compatti in alto a destra (API Gemini + Manuale) */
+        .top-utility-bar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 12px 18px 0; background: var(--warm); flex-wrap: wrap; }
+        .utility-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--border); background: white; color: var(--brown); font-family: "Georgia", serif; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; }
         .utility-btn:hover { border-color: var(--terra); color: var(--terra); }
-        .api-dot { width: 8px; height: 8px; border-radius: 50%; background: #bbb; display: inline-block; flex-shrink: 0; }
-        .api-dot.active { background: #3D8B40; }
+        .utility-btn.has-key { border-color: rgba(92,107,58,0.45); background: rgba(92,107,58,0.1); color: var(--olive); }
+        .key-dot { width: 8px; height: 8px; border-radius: 50%; background: #bbb; display: inline-block; }
+        .utility-btn.has-key .key-dot { background: var(--olive); }
 
-        /* Pannello API a comparsa */
-        .api-drawer { background: var(--brown); color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; border-bottom: 1px solid var(--border); }
+        /* Pannello a comparsa API Key */
+        .api-drawer { max-width: 820px; margin: 10px auto 0; padding: 0 16px; }
         .api-drawer[hidden] { display: none; }
+        .api-drawer-inner { background: var(--brown); color: white; border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; box-shadow: 0 6px 20px rgba(61,43,31,0.18); }
         .api-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-        .api-drawer input { padding: 7px 12px; border-radius: 6px; border: none; font-size: 12.5px; background: white; color: var(--brown); width: 210px; }
-        .api-drawer button { padding: 7px 12px; background: var(--terra); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; font-family: "Georgia", serif; }
-        .api-drawer .btn-close-drawer { background: rgba(255,255,255,0.16); padding: 6px 10px; }
+        .api-drawer-inner input { padding: 7px 12px; border-radius: 8px; border: none; font-size: 12.5px; background: white; color: var(--brown); width: 200px; }
+        .api-drawer-inner button { padding: 7px 13px; background: var(--terra); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 12.5px; font-family: "Georgia", serif; }
         
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
         .install-btn { margin-top: 16px; padding: 11px 18px; border: 0; border-radius: 999px; background: var(--olive); color: white; font: 600 0.95rem Georgia, serif; cursor: pointer; box-shadow: 0 3px 12px rgba(61,43,31,.18); }
         .install-btn:hover { filter: brightness(1.08); }
         .install-btn[hidden], #install-help[hidden] { display: none; }
         #install-help { margin: 8px auto 0; color: var(--muted); font-size: 0.9rem; }
-        .header { text-align: center; padding: 26px 20px 32px; border-bottom: 1px solid var(--border); background: var(--warm); }
+        .header { text-align: center; padding: 24px 20px 32px; border-bottom: 1px solid var(--border); background: var(--warm); }
         .container { max-width: 820px; margin: 0 auto; padding: 36px 16px 80px; }
         .tabs { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
         .tab-btn { flex: 1; min-width: 140px; padding: 13px 16px; border: 2px solid var(--border); border-radius: 14px; background: white; color: var(--muted); font-family: "Georgia", serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
@@ -73,7 +74,37 @@
         .save-btn.saved { background: rgba(196,97,58,0.12); border-color: var(--terra); color: var(--terra); }
         .edit-btn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid rgba(92,107,58,0.35); background: white; color: var(--olive); font-family: "Georgia", serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
         .edit-btn:hover { background: var(--olive); color: white; border-color: var(--olive); }
+        .shop-btn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid rgba(201,148,58,0.5); background: white; color: #8A5E14; font-family: "Georgia", serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .shop-btn:hover { background: var(--gold); color: white; border-color: var(--gold); }
         .empty-saved { text-align: center; padding: 36px 20px; color: var(--muted); font-style: italic; font-size: 0.95rem; }
+
+        /* Modale Lista Spesa */
+        .shopping-modal-backdrop { position: fixed; inset: 0; background: rgba(42,24,16,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+        .shopping-modal-backdrop[hidden] { display: none; }
+        .shopping-modal { background: var(--warm); border: 1px solid var(--border); border-radius: 20px; max-width: 520px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 16px 48px rgba(42,24,16,0.3); overflow: hidden; }
+        .shopping-modal-header { padding: 18px 22px; background: white; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+        .shopping-modal-body { padding: 18px 22px; overflow-y: auto; flex: 1; }
+        .shopping-hint { font-size: 0.85rem; color: var(--muted); font-style: italic; margin: 0 0 12px; }
+        .shopping-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 0.85rem; color: var(--brown); }
+        .shopping-mini-actions { display: flex; gap: 8px; }
+        .shopping-mini-btn { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: white; color: var(--muted); font-family: "Georgia", serif; font-size: 12px; cursor: pointer; }
+        .shopping-mini-btn:hover { border-color: var(--brown); color: var(--brown); }
+        .shopping-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+        .shopping-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: white; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; font-size: 0.93rem; color: var(--text); transition: opacity 0.15s; }
+        .shopping-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--olive); cursor: pointer; flex-shrink: 0; }
+        .shopping-item.checked { opacity: 0.55; text-decoration: line-through; background: var(--cream); }
+        .shopping-modal-footer { padding: 14px 22px; background: white; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; }
+        .shopping-feedback { margin-right: auto; font-size: 12.5px; color: var(--olive); font-style: italic; }
+
+        /* Stampa pulita solo della lista spesa */
+        @media print {
+            body > *:not(#shopping-modal) { display: none !important; }
+            #shopping-modal { position: static; background: none; padding: 0; display: block !important; }
+            .shopping-modal { max-width: none; max-height: none; box-shadow: none; border: none; background: white; }
+            .shopping-modal-footer, .shopping-mini-actions, .shopping-hint, #shopping-close-btn { display: none !important; }
+            .shopping-item.checked { display: none !important; }
+            .shopping-item { border: none; border-bottom: 1px solid #ddd; border-radius: 0; padding: 6px 0; }
+        }
 
         /* Ricerca ibrida (Archivio locale + Gemini su richiesta) */
         .results-section-title { font-size: 1.05rem; font-weight: 700; color: var(--brown); margin: 18px 0 12px; padding-bottom: 6px; border-bottom: 1.5px solid var(--border); }
@@ -135,23 +166,22 @@
 </head>
 <body>
 
-    <!-- Barra compatta in alto a destra: API a comparsa + Manuale PDF -->
+    <!-- Barra compatta in alto a destra (API Gemini + Manuale) -->
     <div class="top-utility-bar">
         <button type="button" class="utility-btn" id="api-toggle-btn" onclick="toggleApiDrawer()" aria-expanded="false" aria-controls="api-drawer">
-            <span class="api-dot" id="api-status-dot"></span>
+            <span class="key-dot" aria-hidden="true"></span>
             <span id="api-toggle-label">🔑 API Gemini</span>
         </button>
         <a class="utility-btn" href="./manuale-il-mio-chef.pdf" target="_blank" rel="noopener noreferrer">📖 Manuale</a>
     </div>
 
-    <!-- Pannello API Key a comparsa -->
+    <!-- Pannello a comparsa API Key -->
     <div class="api-drawer" id="api-drawer" hidden>
-        <div id="api-status">Configura la chiave API Gemini.</div>
-        <div class="api-controls">
-            <div id="key-input-container" class="api-controls">
+        <div class="api-drawer-inner">
+            <div id="api-status">Configura la tua API Key Gemini.</div>
+            <div class="api-controls" id="key-input-container">
                 <!-- Verrà popolato da JS -->
             </div>
-            <button type="button" class="btn-close-drawer" onclick="toggleApiDrawer(false)" aria-label="Chiudi pannello API">✕</button>
         </div>
     </div>
 
@@ -347,6 +377,36 @@
             <div id="gemini-results-block" style="display: none;">
                 <div class="results-section-title" id="gemini-results-title">✨ Proposte da Gemini (0)</div>
                 <div id="recipes-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Lista Spesa -->
+    <div id="shopping-modal" class="shopping-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shopping-modal-title" hidden onclick="handleShoppingBackdropClick(event)">
+        <div class="shopping-modal">
+            <div class="shopping-modal-header">
+                <div>
+                    <div id="shopping-modal-title" style="font-size: 1.15rem; font-weight: 700; color: var(--brown);">🛒 Lista spesa</div>
+                    <div id="shopping-modal-subtitle" style="font-size: 0.85rem; color: var(--muted); margin-top: 4px;"></div>
+                </div>
+                <button type="button" id="shopping-close-btn" class="btn-cancel" style="padding: 6px 12px; font-size: 0.8rem;" onclick="closeShoppingList()">✕ Chiudi</button>
+            </div>
+            <div class="shopping-modal-body">
+                <p class="shopping-hint">Spunta gli ingredienti che hai già in casa: verranno esclusi dalla lista da comprare.</p>
+                <div class="shopping-meta-row">
+                    <strong id="shopping-count-label">Da comprare: 0</strong>
+                    <div class="shopping-mini-actions">
+                        <button type="button" class="shopping-mini-btn" onclick="setAllShoppingChecked(false)">Tutti da comprare</button>
+                        <button type="button" class="shopping-mini-btn" onclick="setAllShoppingChecked(true)">Spunta tutti</button>
+                    </div>
+                </div>
+                <ul id="shopping-items-list" class="shopping-list"></ul>
+            </div>
+            <div class="shopping-modal-footer">
+                <span id="shopping-feedback" class="shopping-feedback" role="status"></span>
+                <button type="button" class="btn-backup" onclick="printShoppingList()">🖨️ Stampa</button>
+                <button type="button" class="btn-backup" onclick="copyShoppingList()">📋 Copia</button>
+                <button type="button" class="btn-load-defaults" onclick="shareShoppingWhatsApp()">💬 WhatsApp</button>
             </div>
         </div>
     </div>
@@ -719,6 +779,8 @@
         let selectedSavedCategory = "Tutte";
         let editingRecipeId = null;
         let lastSearch = null;
+        let currentShoppingRecipe = null;
+        let currentShoppingItems = [];
 
         function syncSelectors(val) {
             recipeCount = parseInt(val);
@@ -752,23 +814,163 @@
                 document.getElementById("ing-input").addEventListener("keypress", e => {
                     if (e.key === 'Enter') addIngredientTag();
                 });
+                document.addEventListener("keydown", e => {
+                    if (e.key === "Escape") {
+                        const modal = document.getElementById("shopping-modal");
+                        if (modal && !modal.hidden) closeShoppingList();
+                    }
+                });
             } catch(e) {
                 console.error("Errore inizializzazione:", e);
                 alert("Errore caricamento impostazioni: " + e.message);
             }
         });
 
-        function toggleApiDrawer(forceState) {
-            const drawer = document.getElementById("api-drawer");
-            const btn = document.getElementById("api-toggle-btn");
-            if (!drawer || !btn) return;
-            const shouldOpen = typeof forceState === "boolean" ? forceState : drawer.hidden;
-            drawer.hidden = !shouldOpen;
-            btn.setAttribute("aria-expanded", String(shouldOpen));
-            if (shouldOpen) {
-                const input = document.getElementById("api-key-input");
-                if (input) input.focus();
+        /* --- Gestione Lista Spesa --- */
+        function openShoppingList(recipe) {
+            currentShoppingRecipe = recipe;
+            currentShoppingItems = (recipe.ingredients || []).map(text => ({
+                text: String(text || "").trim(),
+                checked: false
+            })).filter(item => item.text);
+
+            const titleEl = document.getElementById("shopping-modal-title");
+            const subEl = document.getElementById("shopping-modal-subtitle");
+            const feedbackEl = document.getElementById("shopping-feedback");
+            if (titleEl) titleEl.textContent = `🛒 Lista spesa — ${recipe.name || "Ricetta"}`;
+            if (subEl) {
+                const parts = [];
+                if (recipe.servings) parts.push(`👥 ${recipe.servings}`);
+                if (recipe.time) parts.push(`⏱ ${recipe.time}`);
+                subEl.textContent = parts.join(" · ");
             }
+            if (feedbackEl) feedbackEl.textContent = "";
+
+            renderShoppingItems();
+            const modal = document.getElementById("shopping-modal");
+            if (modal) modal.hidden = false;
+        }
+
+        function closeShoppingList() {
+            const modal = document.getElementById("shopping-modal");
+            if (modal) modal.hidden = true;
+            currentShoppingRecipe = null;
+            currentShoppingItems = [];
+        }
+
+        function handleShoppingBackdropClick(event) {
+            if (event.target && event.target.id === "shopping-modal") {
+                closeShoppingList();
+            }
+        }
+
+        function renderShoppingItems() {
+            const listEl = document.getElementById("shopping-items-list");
+            const countEl = document.getElementById("shopping-count-label");
+            if (!listEl || !countEl) return;
+
+            listEl.innerHTML = "";
+            const toBuyCount = currentShoppingItems.filter(i => !i.checked).length;
+            countEl.textContent = `Da comprare: ${toBuyCount} su ${currentShoppingItems.length}`;
+
+            if (currentShoppingItems.length === 0) {
+                const li = document.createElement("li");
+                li.style.cssText = "color:var(--muted); font-style:italic; font-size:0.9rem;";
+                li.textContent = "Nessun ingrediente indicato in questa ricetta.";
+                listEl.appendChild(li);
+                return;
+            }
+
+            currentShoppingItems.forEach((item, idx) => {
+                const li = document.createElement("li");
+                const label = document.createElement("label");
+                label.className = "shopping-item" + (item.checked ? " checked" : "");
+
+                const cb = document.createElement("input");
+                cb.type = "checkbox";
+                cb.checked = item.checked;
+                cb.addEventListener("change", () => {
+                    currentShoppingItems[idx].checked = cb.checked;
+                    renderShoppingItems();
+                });
+
+                const span = document.createElement("span");
+                span.textContent = item.text;
+
+                label.appendChild(cb);
+                label.appendChild(span);
+                li.appendChild(label);
+                listEl.appendChild(li);
+            });
+        }
+
+        function setAllShoppingChecked(checkedState) {
+            currentShoppingItems.forEach(item => { item.checked = checkedState; });
+            renderShoppingItems();
+        }
+
+        function buildShoppingListText() {
+            if (!currentShoppingRecipe) return "";
+            const toBuy = currentShoppingItems.filter(i => !i.checked);
+            const title = `🛒 Lista spesa: ${currentShoppingRecipe.name || "Ricetta"}`;
+            const servings = currentShoppingRecipe.servings ? ` (${currentShoppingRecipe.servings})` : "";
+            if (toBuy.length === 0) return "";
+            return `${title}${servings}\n` + toBuy.map(i => `• ${i.text}`).join("\n");
+        }
+
+        function setShoppingFeedback(msg) {
+            const el = document.getElementById("shopping-feedback");
+            if (!el) return;
+            el.textContent = msg;
+            if (msg) {
+                setTimeout(() => {
+                    if (el.textContent === msg) el.textContent = "";
+                }, 3000);
+            }
+        }
+
+        async function copyShoppingList() {
+            const text = buildShoppingListText();
+            if (!text) {
+                setShoppingFeedback("Hai già spuntato tutti gli ingredienti.");
+                return;
+            }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                }
+                setShoppingFeedback("✅ Lista copiata negli appunti!");
+            } catch (e) {
+                alert("Impossibile copiare automaticamente:\n\n" + text);
+            }
+        }
+
+        function shareShoppingWhatsApp() {
+            const text = buildShoppingListText();
+            if (!text) {
+                setShoppingFeedback("Hai già spuntato tutti gli ingredienti.");
+                return;
+            }
+            const url = "https://wa.me/?text=" + encodeURIComponent(text);
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        function printShoppingList() {
+            const toBuy = currentShoppingItems.filter(i => !i.checked);
+            if (toBuy.length === 0) {
+                setShoppingFeedback("Hai già spuntato tutti gli ingredienti.");
+                return;
+            }
+            window.print();
         }
 
         function normalizeSearchText(str) {
@@ -1242,26 +1444,36 @@
             }
         }
 
+        function toggleApiDrawer() {
+            const drawer = document.getElementById("api-drawer");
+            const btn = document.getElementById("api-toggle-btn");
+            if (!drawer || !btn) return;
+            const willOpen = drawer.hidden;
+            drawer.hidden = !willOpen;
+            btn.setAttribute("aria-expanded", String(willOpen));
+        }
+
         function updateModelUI() {
-            config.model = "gemini";
             localStorage.setItem("chef_model", "gemini");
-            
+
             const key = config.geminiKey;
             const statusEl = document.getElementById("api-status");
             const containerEl = document.getElementById("key-input-container");
-            const dotEl = document.getElementById("api-status-dot");
+            const toggleBtn = document.getElementById("api-toggle-btn");
             const toggleLabel = document.getElementById("api-toggle-label");
+
+            if (toggleBtn && toggleLabel) {
+                toggleBtn.classList.toggle("has-key", Boolean(key));
+                toggleLabel.textContent = key ? "🔑 API Gemini attiva" : "🔑 API Gemini";
+            }
 
             if (!statusEl || !containerEl) return;
 
-            if (dotEl) dotEl.classList.toggle("active", Boolean(key));
-            if (toggleLabel) toggleLabel.textContent = key ? "🔑 Gemini attivo" : "🔑 API Gemini";
-
             if (key) {
-                statusEl.innerText = "🔑 Chiave API Gemini salvata sul dispositivo.";
-                containerEl.innerHTML = `<button type="button" onclick="editKey()" style="background: rgba(255,255,255,0.2);">Elimina chiave</button>`;
+                statusEl.innerText = "🔑 Chiave Gemini salvata nel browser.";
+                containerEl.innerHTML = `<button type="button" onclick="editKey()" style="background: rgba(255,255,255,0.2);">Elimina / Cambia chiave</button>`;
             } else {
-                statusEl.innerText = "Inserisci la tua API Key Gemini:";
+                statusEl.innerText = "Inserisci API Key per Gemini:";
                 containerEl.innerHTML = `
                     <label class="sr-only" for="api-key-input">Chiave API Gemini</label>
                     <input type="password" id="api-key-input" placeholder="Incolla chiave qui...">
@@ -1281,7 +1493,10 @@
             config.geminiKey = key;
             localStorage.setItem("chef_gemini_api_key", key);
             updateModelUI();
-            toggleApiDrawer(false);
+            const drawer = document.getElementById("api-drawer");
+            const btn = document.getElementById("api-toggle-btn");
+            if (drawer) drawer.hidden = true;
+            if (btn) btn.setAttribute("aria-expanded", "false");
         }
 
         function editKey() {
@@ -1449,7 +1664,7 @@
         }
 
         async function callGemini(userQuery) {
-            if (!config.geminiKey) throw new Error("Chiave Gemini mancante. Clicca su «🔑 API Gemini» in alto a destra per inserirla.");
+            if (!config.geminiKey) throw new Error("Chiave Gemini mancante. Premere «🔑 API Gemini» in alto a destra per inserirla.");
             
             // UTILIZZO IL MODELLO CONSIGLIATO NEL 2026 CHE FUNZIONA CON v1beta
             const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${config.geminiKey}`;
@@ -1594,6 +1809,16 @@
 
             const actionsRow = document.createElement("div");
             actionsRow.className = "recipe-actions-row";
+
+            const shopBtn = document.createElement("button");
+            shopBtn.type = "button";
+            shopBtn.className = "shop-btn";
+            shopBtn.textContent = "🛒 Lista spesa";
+            shopBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                openShoppingList(r);
+            });
+            actionsRow.appendChild(shopBtn);
 
             if (isSavedView) {
                 const editBtn = document.createElement("button");
@@ -1877,6 +2102,6 @@
             window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js")
                 .catch((error) => console.warn("Service worker non disponibile:", error)));
         }
-    </script>
+</script>
 </body>
 </html>
